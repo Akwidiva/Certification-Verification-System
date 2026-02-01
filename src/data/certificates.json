@@ -1,0 +1,16 @@
+[
+  {
+    "id": "CERT-2023-8492",
+    "name": "John Doe",
+    "course": "Computer Science",
+    "dateIssued": "2023-05-15",
+    "status": "Verified"
+  },
+  {
+    "id": "CERT-2023-8493",
+    "name": "Jane Smith",
+    "course": "Data Science",
+    "dateIssued": "2023-06-20",
+    "status": "Pending"
+  }
+]
