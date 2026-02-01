@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "role": "Administrator",
+    "email": "admin@example.com",
+    "password": "admin123"
+  },
+  {
+    "id": 2,
+    "role": "Student",
+    "email": "student@example.com",
+    "password": "student123",
+    "certificateID": "CERT-2023-8492"
+  }
+]
