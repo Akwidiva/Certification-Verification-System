@@ -25,12 +25,16 @@ export function AuthProvider({ children }){
 
   const login = (role, name = '') => {
     console.log('Login called. Role:', role, 'Name:', name)
-    setUser({ role, name })
+    const normalizedRole = role.toLowerCase()
+    console.log('Normalized Role:', normalizedRole)
+    setUser({ role: normalizedRole, name })
+    console.log('User after login:', { role: normalizedRole, name })
   }
 
   const logout = () => {
     console.log('Logout called.')
     setUser(null)
+    console.log('User after logout:', user)
   }
 
   return (

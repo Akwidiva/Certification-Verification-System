@@ -2,8 +2,9 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 
 const Sidebar = () => {
+  console.log('Sidebar component rendered.');
   return (
-    <aside className="hidden md:flex flex-col w-64 h-full bg-slate-900 border-r border-gray-800 shrink-0 transition-colors duration-300">
+    <aside className="flex flex-col w-64 h-full bg-slate-900 border-r border-gray-800 shrink-0 transition-colors duration-300">
       {/* Sidebar Header */}
       <div className="h-16 flex items-center px-6 border-b border-gray-800">
         <div className="flex items-center gap-2 text-primary font-bold text-xl tracking-tight">

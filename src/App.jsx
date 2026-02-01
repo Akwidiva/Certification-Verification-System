@@ -18,24 +18,28 @@ export default function App() {
   const isLoginPage = location.pathname === '/login' || location.pathname === '/';
   const { user } = useAuth();
 
+  console.log('App rendered. User:', user, 'Location:', location.pathname);
+
   return (
     <AuthProvider>
       <div className="h-screen w-screen flex bg-slate-900">
-        {!isLoginPage && user?.role === 'Administrator' && <Sidebar />}
+        {!isLoginPage && user && user.role === 'admin' ? (
+          <Sidebar /> /* Sidebar remains visible throughout the admin session */
+        ) : null}
         <main className="flex-1 overflow-hidden">
           <Routes>
             <Route path="/" element={<LoginPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/admin" element={<RequireRole role="Administrator"><AdminDashboard /></RequireRole>} />
-            <Route path="/search" element={<StudentCertificationSearch />} />
-            <Route path="/display" element={<StudentCertificationDisplay />} />
+            <Route path="/admin" element={<RequireRole role="admin"><AdminDashboard /></RequireRole>} />
+            <Route path="/search" element={<RequireRole role="Student"><StudentCertificationSearch /></RequireRole>} />
+            <Route path="/display" element={<RequireRole role="Student"><StudentCertificationDisplay /></RequireRole>} />
             <Route path="/upload" element={<UploadStudentData />} />
-            <Route path="/settings" element={<RequireRole role="Administrator"><Settings /></RequireRole>} />
-            <Route path="/certificates" element={<RequireRole role="Administrator"><Certificates /></RequireRole>} />
-            <Route path="/students" element={<RequireRole role="Administrator"><Students /></RequireRole>} />
-            <Route path="/user-management" element={<UserManagement />} />
-            <Route path="/audit-logs" element={<AuditLogs />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/settings" element={<RequireRole role="admin"><Settings /></RequireRole>} />
+            <Route path="/certificates" element={<RequireRole role="admin"><Certificates /></RequireRole>} />
+            <Route path="/students" element={<RequireRole role="admin"><Students /></RequireRole>} />
+            <Route path="/user-management" element={<RequireRole role="admin"><UserManagement /></RequireRole>} />
+            <Route path="/audit-logs" element={<RequireRole role="admin"><AuditLogs /></RequireRole>} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
           </Routes>
         </main>
       </div>
@@ -52,11 +56,20 @@ function RequireRole({ role, children }) {
     return <Navigate to="/" replace />;
   }
 
-  if (user.role !== role) {
-    console.log('Role mismatch. User role:', user.role);
-    if (user.role === 'Student') {
-      console.log('Redirecting to /search.');
+  // Normalize roles to lowercase for comparison
+  const normalizedUserRole = user.role.toLowerCase();
+  const normalizedExpectedRole = role.toLowerCase();
+
+  console.log('Normalized User Role:', normalizedUserRole, 'Normalized Expected Role:', normalizedExpectedRole);
+
+  if (normalizedUserRole !== normalizedExpectedRole) {
+    console.log('Role mismatch. Redirecting user based on their role.');
+    if (normalizedUserRole === 'admin') {
+      return <Navigate to="/admin" replace />;
+    } else if (normalizedUserRole === 'student') {
       return <Navigate to="/search" replace />;
-    } else if (user.role === 'Administrator') {
-      console.log('Redirecting to /admin-dashboard.');
-      return <Navigate to="/admin-dashboard" replac
+    }
+  }
+
+  return children;
+}

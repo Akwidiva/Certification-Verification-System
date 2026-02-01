@@ -4,6 +4,7 @@ import axios from 'axios';
 const AdminDashboard = () => {
   const [metrics, setMetrics] = useState(null);
   const [recentActivity, setRecentActivity] = useState([]);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     // Fetch metrics data
@@ -13,6 +14,7 @@ const AdminDashboard = () => {
       })
       .catch(error => {
         console.error('Error fetching metrics:', error);
+        setError('Failed to load metrics.');
       });
 
     // Fetch recent activity data
@@ -22,8 +24,13 @@ const AdminDashboard = () => {
       })
       .catch(error => {
         console.error('Error fetching recent activity:', error);
+        setError('Failed to load recent activity.');
       });
   }, []);
+
+  if (error) {
+    return <div className="h-screen w-screen bg-slate-900 text-white flex items-center justify-center">{error}</div>;
+  }
 
   if (!metrics) {
     return <div className="h-screen w-screen bg-slate-900 text-white flex items-center justify-center">Loading...</div>;

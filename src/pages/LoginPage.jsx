@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import users from '../data/users.json';
 
 const LoginPage = () => {
-  const [role, setRole] = useState('Administrator');
+  const [role, setRole] = useState('admin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [certificateID, setCertificateID] = useState('');
@@ -43,7 +43,7 @@ const LoginPage = () => {
       console.log('Valid credentials. Navigating to admin dashboard.');
       setMessage('Login successful!');
       setTimeout(() => {
-        if (role === 'Administrator') {
+        if (role === 'admin') {
           navigate('/admin'); // Updated to match the route configuration
         }
       }, 1000);
@@ -109,13 +109,13 @@ const LoginPage = () => {
           <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg mb-2">
             <button
               className={`flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-md ${
-                role === 'Administrator'
+                role === 'admin'
                   ? 'bg-slate-900 text-white shadow-sm ring-1 ring-black/5 dark:ring-white/10'
                   : 'text-white bg-slate-900 hover:bg-slate-700'
               } transition-all`}
-              onClick={() => handleRoleSwitch('Administrator')}
+              onClick={() => handleRoleSwitch('admin')}
             >
-              Administrator
+              Admin
             </button>
             <button
               className={`flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-md ${
